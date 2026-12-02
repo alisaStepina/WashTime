@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafd">
+  <meta name="description" content="WashTime — удобное бронирование стиральных машин в общежитии без очередей.">
+  <title>WashTime — стирка без очередей</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css?v=05">
+  <script defer src="/static/app.js?v=05"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container topbar">
+      <a href="#top" class="brand" aria-label="WashTime, на главную">
+        <span class="brand-mark"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.2" y="2.8" width="17.6" height="18.4" rx="3.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13.2" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M6.4 6.5h2M11 6.5h.1" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M9 13.5c1.5-2.3 3.5 2.3 6 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+        <span>Wash<span class="brand-blue">Time</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#schedule">Расписание</a>
+        <a href="#bookings">Мои брони</a>
+      </nav>
+      <div id="authArea" class="auth-area"><button class="btn btn-quiet" data-action="login">Войти</button><button class="btn btn-primary btn-small" data-action="register">Регистрация <span aria-hidden="true">↗</span></button></div>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulsing-dot"></span> ТВОЯ ПРАЧЕЧНАЯ — ПОД КОНТРОЛЕМ</div>
+        <h1>Меньше ожидания.<br><span class="gradient-text">Больше времени</span><br>на важное.</h1>
+        <p>Больше не нужно ходить в прачечную наугад. Найди свободную машинку, выбери удобное время и приходи к своей стирке.</p>
+        <div class="hero-actions"><a href="#schedule" class="btn btn-primary btn-large">Выбрать время <span class="arrow-right" aria-hidden="true">→</span></a><span class="small-trust"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><path d="m5 12.5 4 4L19 6.5" stroke="#18aa8c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Бронь за пару кликов</span></div>
+        <div class="hero-mini-stats"><div><b>7 дней</b><span>вперёд для записи</span></div><div class="stat-separator"></div><div><b>60 минут</b><span>на одну стирку</span></div><div class="stat-separator"></div><div><b>0 ₽</b><span>тестовая оплата</span></div></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-halo halo-one"></div><div class="hero-halo halo-two"></div>
+        <div class="decor-spark spark-one">✦</div><div class="decor-spark spark-two">✧</div>
+        <div class="hero-illustration">
+          <div class="illust-top"><span class="illust-logo">W<span>·</span>T</span><span class="illust-dots"><i></i><i></i><i></i></span></div>
+          <div class="washer-graphic">
+            <div class="washer-controls"><span></span><span></span><span class="washer-screen"></span></div>
+            <div class="washer-round"><div class="washer-water"><div class="water-wave"></div><div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div><div class="bubble b4"></div></div></div>
+            <div class="washer-foot left"></div><div class="washer-foot right"></div>
+          </div>
+          <div class="floating-available"><span class="floating-check">✓</span><div><strong>Время свободно</strong><small>Машинка A-01 · 14:00</small></div></div>
+        </div>
+        <div class="floating-clock">◷ <strong>Ваше время — ваше</strong></div>
+      </div>
+    </section>
+
+    <section id="schedule" class="schedule-section">
+      <div class="container">
+        <div class="section-heading"><div><div class="kicker">РАСПИСАНИЕ</div><h2>Найди свою машинку <span class="h2-spark">✳</span></h2><p>Выбери общежитие, день и подходящий свободный слот.</p></div><div class="timezone-note"><span class="timezone-clock">◷</span> Время московское (МСК)</div></div>
+        <div class="schedule-panel">
+          <div class="filter-top"><div class="filter-caption"><span class="filter-icon">⌂</span> Общежитие</div><div id="buildingTabs" class="building-tabs" role="group" aria-label="Фильтр по общежитию"></div></div>
+          <div class="date-row-label"><span class="filter-caption"><span class="filter-icon">▦</span> Выберите день</span><span class="date-help">Запись на ближайшую неделю</span></div>
+          <div id="dateTabs" class="date-tabs" role="group" aria-label="Дата бронирования"><span class="loading-text">Загружаем даты…</span></div>
+        </div>
+        <div class="machine-header"><div><h3>Доступные машины</h3><span id="resultsSubtitle">Загружаем расписание…</span></div><div class="machine-count" id="machineCount"></div></div>
+        <div id="keyStatus" class="key-status" aria-live="polite"></div>
+        <div id="machines" class="machine-list" aria-live="polite"><div class="loading-card">Загружаем стиральные машины…</div></div>
+        <div class="schedule-legend"><span><i class="legend-spot legend-free"></i> Свободно</span><span><i class="legend-spot legend-busy"></i> Занято</span><span><i class="legend-spot legend-past"></i> Время прошло</span></div>
+      </div>
+    </section>
+
+    <section id="bookings" class="bookings-section container">
+      <div class="section-heading bookings-heading"><div><div class="kicker">ЛИЧНЫЙ КАБИНЕТ</div><h2>Мои бронирования</h2><p>Все предстоящие стирки — в одном месте.</p></div><span class="bookings-tag" id="bookingCountTag">0 активных</span></div>
+      <div id="bookingsContent" aria-live="polite"><div class="empty-state"><div class="empty-icon">◷</div><h3>Ваши бронирования появятся здесь</h3><p>Для начала выберите свободное время в расписании выше.</p></div></div>
+    </section>
+
+    <section id="adminPanel" class="container admin-panel" hidden>
+      <h2>Панель администратора</h2>
+      <p>Положение ключей, состояние машин и обращения пользователей.</p>
+      <div id="adminKeys"></div><h3>Состояние машин</h3><div id="adminMachines"></div>
+      <h3>Обращения</h3><button class="btn btn-secondary" id="refreshAdmin">Обновить обращения</button>
+      <div id="adminDisputes" aria-live="polite"></div>
+    </section>
+    <section class="how-section container"><div class="how-panel"><div><div class="kicker">КАК ЭТО РАБОТАЕТ</div><h2>Три шага — и готово</h2><p>Никаких списков на бумаге и походов в прачечную на удачу.</p></div><div class="how-steps"><div><span>01</span><strong>Выбери машинку</strong><small>В нужном общежитии</small></div><div><span>02</span><strong>Забронируй слот</strong><small>Удобные дата и время</small></div><div><span>03</span><strong>Приходи к стирке</strong><small>Без очередей и споров</small></div></div></div></section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><span class="brand footer-brand"><span class="brand-mark">◎</span> Wash<span class="brand-blue">Time</span></span><div>Учебный MVP · Демонстрационные общежития и машины · <strong>Реальных платежей нет</strong></div><span><a href="/static/terms.html">Соглашение</a> · <a href="/static/privacy.html">Конфиденциальность</a> · <a href="/static/consent.html">Согласие</a></span></div></footer>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden><div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-x" id="closeModal" type="button" aria-label="Закрыть окно">×</button><div id="modalBody"></div></div></div>
+  <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>
